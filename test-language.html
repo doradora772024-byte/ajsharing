@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Language Test - Bot Showcase</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+        .language-buttons {
+            margin: 20px 0;
+        }
+        .btn {
+            padding: 10px 20px;
+            margin: 0 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        .btn-primary {
+            background-color: #007bff;
+            color: white;
+        }
+        .btn-secondary {
+            background-color: #6c757d;
+            color: white;
+        }
+        .bot-mockup {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            background-color: #f8f9fa;
+        }
+        .bot-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .bot-avatar {
+            width: 40px;
+            height: 40px;
+            background-color: #007bff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-right: 10px;
+        }
+        .bot-info h4 {
+            margin: 0;
+            color: #333;
+        }
+        .bot-status {
+            color: #28a745;
+            font-size: 14px;
+        }
+        .chat-bubble {
+            background-color: #e9ecef;
+            padding: 10px;
+            margin: 5px 0;
+            border-radius: 15px;
+            max-width: 80%;
+        }
+        .bot-message {
+            background-color: #007bff;
+            color: white;
+        }
+        .user-message {
+            background-color: #28a745;
+            color: white;
+            margin-left: auto;
+        }
+        .feature-tag {
+            display: inline-block;
+            background-color: #17a2b8;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            margin: 5px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Bot ပုံစံ Language Test</h1>
+    
+    <div class="language-buttons">
+        <button class="btn btn-primary" onclick="switchToEnglish()">Switch to English</button>
+        <button class="btn btn-secondary" onclick="switchToMyanmar()">Switch to Myanmar</button>
+    </div>
+    
+    <div class="test-section">
+        <h2>Customer Service Bot</h2>
+        <div class="bot-mockup">
+            <div class="bot-header">
+                <div class="bot-avatar">🤖</div>
+                <div class="bot-info">
+                    <h4 id="customerServiceBotName">Customer Service Bot</h4>
+                    <span class="bot-status" id="customerServiceBotStatus">Online</span>
+                </div>
+            </div>
+            <div class="chat-bubble bot-message">
+                <p id="customerServiceBotGreeting">Hello! How can I help you today?</p>
+            </div>
+            <div class="chat-bubble user-message">
+                <p id="customerServiceUserMessage">I need help with my order</p>
+            </div>
+            <div class="chat-bubble bot-message">
+                <p id="customerServiceBotResponse">I'd be happy to help! Please provide your order number.</p>
+            </div>
+            <div class="feature-tags">
+                <span class="feature-tag" id="featureTagAIChat">AI Chat</span>
+                <span class="feature-tag" id="featureTagTicketSystem">Ticket System</span>
+                <span class="feature-tag" id="featureTagMultiLanguage">Multi-language</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Lead Generation Bot</h2>
+        <div class="bot-mockup">
+            <div class="bot-header">
+                <div class="bot-avatar">📈</div>
+                <div class="bot-info">
+                    <h4 id="leadGenerationBotName">Lead Generation Bot</h4>
+                    <span class="bot-status" id="leadGenerationBotStatus">Active</span>
+                </div>
+            </div>
+            <div class="chat-bubble bot-message">
+                <p id="leadGenerationBotGreeting">Welcome! Let's generate some leads together!</p>
+            </div>
+            <div class="chat-bubble user-message">
+                <p id="leadGenerationUserMessage">I'm interested in your services</p>
+            </div>
+            <div class="chat-bubble bot-message">
+                <p id="leadGenerationBotResponse">Great! Please fill out our quick form:</p>
+                <div class="form-preview">
+                    <div class="form-field">
+                        <span id="formNameLabel">Name:</span>
+                        <input type="text" placeholder="Enter your name">
+                    </div>
+                    <div class="form-field">
+                        <span id="formEmailLabel">Email:</span>
+                        <input type="email" placeholder="Enter your email">
+                    </div>
+                </div>
+            </div>
+            <div class="feature-tags">
+                <span class="feature-tag" id="featureTagLeadCapture">Lead Capture</span>
+                <span class="feature-tag" id="featureTagCRMIntegration">CRM Integration</span>
+                <span class="feature-tag" id="featureTagAnalytics">Analytics</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>E-commerce Bot</h2>
+        <div class="bot-mockup">
+            <div class="bot-header">
+                <div class="bot-avatar">🛒</div>
+                <div class="bot-info">
+                    <h4 id="ecommerceBotName">E-commerce Bot</h4>
+                    <span class="bot-status" id="ecommerceBotStatus">Ready</span>
+                </div>
+            </div>
+            <div class="chat-bubble bot-message">
+                <p id="ecommerceBotGreeting">Welcome to our store! What would you like to buy?</p>
+            </div>
+            <div class="chat-bubble user-message">
+                <p id="ecommerceUserMessage">Show me your products</p>
+            </div>
+            <div class="chat-bubble bot-message">
+                <p id="ecommerceBotResponse">Here are our products:</p>
+                <div class="product-grid">
+                    <div class="product-item">
+                        <span id="product1Name">Product 1</span>
+                        <span class="price">$29.99</span>
+                    </div>
+                    <div class="product-item">
+                        <span id="product2Name">Product 2</span>
+                        <span class="price">$39.99</span>
+                    </div>
+                </div>
+            </div>
+            <div class="feature-tags">
+                <span class="feature-tag" id="featureTagProductCatalog">Product Catalog</span>
+                <span class="feature-tag" id="featureTagSecurePayment">Secure Payment</span>
+                <span class="feature-tag" id="featureTagOrderTracking">Order Tracking</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Booking Bot</h2>
+        <div class="bot-mockup">
+            <div class="bot-header">
+                <div class="bot-avatar">📅</div>
+                <div class="bot-info">
+                    <h4 id="bookingBotName">Booking Bot</h4>
+                    <span class="bot-status" id="bookingBotStatus">Available</span>
+                </div>
+            </div>
+            <div class="chat-bubble bot-message">
+                <p id="bookingBotGreeting">Hello! I can help you schedule an appointment</p>
+            </div>
+            <div class="chat-bubble user-message">
+                <p id="bookingUserMessage">I need an appointment tomorrow</p>
+            </div>
+            <div class="chat-bubble bot-message">
+                <p id="bookingBotResponse">Available times for tomorrow:</p>
+                <div class="calendar-preview">
+                    <div class="calendar-header" id="calendarHeader">Tomorrow</div>
+                    <div class="time-slots">
+                        <span class="time-slot" id="timeSlot1">9:00 AM</span>
+                        <span class="time-slot" id="timeSlot2">10:00 AM</span>
+                        <span class="time-slot" id="timeSlot3">11:00 AM</span>
+                        <span class="time-slot" id="timeSlot4">2:00 PM</span>
+                    </div>
+                </div>
+            </div>
+            <div class="feature-tags">
+                <span class="feature-tag" id="featureTagCalendarSync">Calendar Sync</span>
+                <span class="feature-tag" id="featureTagAutoReminders">Auto Reminders</span>
+                <span class="feature-tag" id="featureTagRescheduling">Rescheduling</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Language content objects
+        const myanmarContent = {
+            customerServiceBotName: 'ဖောက်သည်ဝန်ဆောင်မှု Bot',
+            customerServiceBotStatus: 'အွန်လိုင်း',
+            customerServiceBotGreeting: 'မင်္ဂလာပါ! ယနေ့ ကျွန်ုပ်က သင့်အား ဘယ်လို ကူညီနိုင်မည်နည်း?',
+            customerServiceUserMessage: 'ကျွန်ုပ်၏ အော်ဒါနှင့် ပတ်သက်၍ အကူအညီ လိုအပ်ပါသည်',
+            customerServiceBotResponse: 'ကူညီရန် ဝမ်းသာပါသည်! ကျေးဇူးပြု၍ သင့်အော်ဒါနံပါတ်ကို ပေးပါ။',
+            
+            leadGenerationBotName: 'လျှောက်လွှာရယူခြင်း Bot',
+            leadGenerationBotStatus: 'အသုံးပြုနေဆဲ',
+            leadGenerationBotGreeting: 'မင်္ဂလာပါ! လျှောက်လွှာများ ရယူရန် အတူတကွ လုပ်ဆောင်ကြပါစို့!',
+            leadGenerationUserMessage: 'သင့်ဝန်ဆောင်မှုများကို စိတ်ဝင်စားပါသည်',
+            leadGenerationBotResponse: 'ကောင်းပါသည်! ကျေးဇူးပြု၍ ကျွန်ုပ်တို့၏ လျင်မြန်သော ပုံစံကို ဖြည့်သွင်းပါ:',
+            formNameLabel: 'အမည်:',
+            formEmailLabel: 'အီးမေးလ်:',
+            
+            ecommerceBotName: 'အီလက်ထရောနစ်စီးပွားရေး Bot',
+            ecommerceBotStatus: 'အဆင်သင့်',
+            ecommerceBotGreeting: 'ကျွန်ုပ်တို့၏ စတိုးဆိုင်သို့ ကြိုဆိုပါသည်! ဘာကို ဝယ်ယူလိုပါသနည်း?',
+            ecommerceUserMessage: 'သင့်ထုတ်ကုန်များကို ပြပါ',
+            ecommerceBotResponse: 'ထုတ်ကုန်များ:',
+            product1Name: 'ထုတ်ကုန် ၁',
+            product2Name: 'ထုတ်ကုန် ၂',
+            
+            bookingBotName: 'ဘွတ်ကင်လုပ်ခြင်း Bot',
+            bookingBotStatus: 'ရရှိနိုင်',
+            bookingBotGreeting: 'မင်္ဂလာပါ! ရက်ချိန်းစီစဉ်ရန် ကူညီနိုင်ပါသည်',
+            bookingUserMessage: 'မနက်ဖြန် ရက်ချိန်း လိုအပ်ပါသည်',
+            bookingBotResponse: 'မနက်ဖြန် ရရှိနိုင်သော အချိန်များ:',
+            calendarHeader: 'မနက်ဖြန်',
+            timeSlot1: '၉:၀၀ နံနက်',
+            timeSlot2: '၁၀:၀၀ နံနက်',
+            timeSlot3: '၁၁:၀၀ နံနက်',
+            timeSlot4: '၂:၀၀ ညနေ',
+            
+            featureTagAIChat: 'AI ချက်တ်',
+            featureTagTicketSystem: 'တစ်ကက်စနစ်',
+            featureTagMultiLanguage: 'ဘာသာစကား မျိုးစုံ',
+            featureTagLeadCapture: 'လျှောက်လွှာ ရယူခြင်း',
+            featureTagCRMIntegration: 'CRM ပေါင်းစပ်မှု',
+            featureTagAnalytics: 'ခွဲခြမ်းစိတ်ဖြာမှု',
+            featureTagProductCatalog: 'ထုတ်ကုန် စာရင်း',
+            featureTagSecurePayment: 'လုံခြုံသော ငွေပေးချေမှု',
+            featureTagOrderTracking: 'အော်ဒါ ခြေရာခံခြင်း',
+            featureTagCalendarSync: 'က္ခဒိန် ချိန်ကိုက်ခြင်း',
+            featureTagAutoReminders: 'အလိုအလျောက် သတိပေးချက်များ',
+            featureTagRescheduling: 'ပြန်လည်စီစဉ်ခြင်း'
+        };
+
+        const englishContent = {
+            customerServiceBotName: 'Customer Service Bot',
+            customerServiceBotStatus: 'Online',
+            customerServiceBotGreeting: 'Hello! How can I help you today?',
+            customerServiceUserMessage: 'I need help with my order',
+            customerServiceBotResponse: 'I\'d be happy to help! Please provide your order number.',
+            
+            leadGenerationBotName: 'Lead Generation Bot',
+            leadGenerationBotStatus: 'Active',
+            leadGenerationBotGreeting: 'Welcome! Let\'s generate some leads together!',
+            leadGenerationUserMessage: 'I\'m interested in your services',
+            leadGenerationBotResponse: 'Great! Please fill out our quick form:',
+            formNameLabel: 'Name:',
+            formEmailLabel: 'Email:',
+            
+            ecommerceBotName: 'E-commerce Bot',
+            ecommerceBotStatus: 'Ready',
+            ecommerceBotGreeting: 'Welcome to our store! What would you like to buy?',
+            ecommerceUserMessage: 'Show me your products',
+            ecommerceBotResponse: 'Here are our products:',
+            product1Name: 'Product 1',
+            product2Name: 'Product 2',
+            
+            bookingBotName: 'Booking Bot',
+            bookingBotStatus: 'Available',
+            bookingBotGreeting: 'Hello! I can help you schedule an appointment',
+            bookingUserMessage: 'I need an appointment tomorrow',
+            bookingBotResponse: 'Available times for tomorrow:',
+            calendarHeader: 'Tomorrow',
+            timeSlot1: '9:00 AM',
+            timeSlot2: '10:00 AM',
+            timeSlot3: '11:00 AM',
+            timeSlot4: '2:00 PM',
+            
+            featureTagAIChat: 'AI Chat',
+            featureTagTicketSystem: 'Ticket System',
+            featureTagMultiLanguage: 'Multi-language',
+            featureTagLeadCapture: 'Lead Capture',
+            featureTagCRMIntegration: 'CRM Integration',
+            featureTagAnalytics: 'Analytics',
+            featureTagProductCatalog: 'Product Catalog',
+            featureTagSecurePayment: 'Secure Payment',
+            featureTagOrderTracking: 'Order Tracking',
+            featureTagCalendarSync: 'Calendar Sync',
+            featureTagAutoReminders: 'Auto Reminders',
+            featureTagRescheduling: 'Rescheduling'
+        };
+
+        function updateBotMockupContent(content) {
+            // Update Customer Service Bot
+            document.getElementById('customerServiceBotName').textContent = content.customerServiceBotName;
+            document.getElementById('customerServiceBotStatus').textContent = content.customerServiceBotStatus;
+            document.getElementById('customerServiceBotGreeting').textContent = content.customerServiceBotGreeting;
+            document.getElementById('customerServiceUserMessage').textContent = content.customerServiceUserMessage;
+            document.getElementById('customerServiceBotResponse').textContent = content.customerServiceBotResponse;
+            
+            // Update Lead Generation Bot
+            document.getElementById('leadGenerationBotName').textContent = content.leadGenerationBotName;
+            document.getElementById('leadGenerationBotStatus').textContent = content.leadGenerationBotStatus;
+            document.getElementById('leadGenerationBotGreeting').textContent = content.leadGenerationBotGreeting;
+            document.getElementById('leadGenerationUserMessage').textContent = content.leadGenerationUserMessage;
+            document.getElementById('leadGenerationBotResponse').textContent = content.leadGenerationBotResponse;
+            document.getElementById('formNameLabel').textContent = content.formNameLabel;
+            document.getElementById('formEmailLabel').textContent = content.formEmailLabel;
+            
+            // Update E-commerce Bot
+            document.getElementById('ecommerceBotName').textContent = content.ecommerceBotName;
+            document.getElementById('ecommerceBotStatus').textContent = content.ecommerceBotStatus;
+            document.getElementById('ecommerceBotGreeting').textContent = content.ecommerceBotGreeting;
+            document.getElementById('ecommerceUserMessage').textContent = content.ecommerceUserMessage;
+            document.getElementById('ecommerceBotResponse').textContent = content.ecommerceBotResponse;
+            document.getElementById('product1Name').textContent = content.product1Name;
+            document.getElementById('product2Name').textContent = content.product2Name;
+            
+            // Update Booking Bot
+            document.getElementById('bookingBotName').textContent = content.bookingBotName;
+            document.getElementById('bookingBotStatus').textContent = content.bookingBotStatus;
+            document.getElementById('bookingBotGreeting').textContent = content.bookingBotGreeting;
+            document.getElementById('bookingUserMessage').textContent = content.bookingUserMessage;
+            document.getElementById('bookingBotResponse').textContent = content.bookingBotResponse;
+            document.getElementById('calendarHeader').textContent = content.calendarHeader;
+            document.getElementById('timeSlot1').textContent = content.timeSlot1;
+            document.getElementById('timeSlot2').textContent = content.timeSlot2;
+            document.getElementById('timeSlot3').textContent = content.timeSlot3;
+            document.getElementById('timeSlot4').textContent = content.timeSlot4;
+            
+            // Update Feature Tags
+            document.getElementById('featureTagAIChat').textContent = content.featureTagAIChat;
+            document.getElementById('featureTagTicketSystem').textContent = content.featureTagTicketSystem;
+            document.getElementById('featureTagMultiLanguage').textContent = content.featureTagMultiLanguage;
+            document.getElementById('featureTagLeadCapture').textContent = content.featureTagLeadCapture;
+            document.getElementById('featureTagCRMIntegration').textContent = content.featureTagCRMIntegration;
+            document.getElementById('featureTagAnalytics').textContent = content.featureTagAnalytics;
+            document.getElementById('featureTagProductCatalog').textContent = content.featureTagProductCatalog;
+            document.getElementById('featureTagSecurePayment').textContent = content.featureTagSecurePayment;
+            document.getElementById('featureTagOrderTracking').textContent = content.featureTagOrderTracking;
+            document.getElementById('featureTagCalendarSync').textContent = content.featureTagCalendarSync;
+            document.getElementById('featureTagAutoReminders').textContent = content.featureTagAutoReminders;
+            document.getElementById('featureTagRescheduling').textContent = content.featureTagRescheduling;
+        }
+
+        function switchToMyanmar() {
+            console.log('Switching to Myanmar language...');
+            updateBotMockupContent(myanmarContent);
+            console.log('✓ Switched to Myanmar language');
+        }
+
+        function switchToEnglish() {
+            console.log('Switching to English language...');
+            updateBotMockupContent(englishContent);
+            console.log('✓ Switched to English language');
+        }
+    </script>
+</body>
+</html>

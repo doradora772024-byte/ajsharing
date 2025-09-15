@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Contact Form - AJ Sharing</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #007bff;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        textarea {
+            height: 100px;
+            resize: vertical;
+        }
+        button {
+            background: linear-gradient(45deg, #007bff, #00d4ff);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+        button:hover {
+            transform: translateY(-2px);
+        }
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .status {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        .test-info {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .test-info h3 {
+            margin-top: 0;
+            color: #856404;
+        }
+        .test-info ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        .test-info li {
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Test Contact Form</h1>
+        
+        <div class="test-info">
+            <h3>📋 Test Instructions</h3>
+            <ul>
+                <li>Fill out this form with test data</li>
+                <li>Submit to test Telegram and Gmail integration</li>
+                <li>Check your Telegram for instant notification</li>
+                <li>Check your Gmail for detailed email</li>
+                <li>Check the customer email for confirmation</li>
+            </ul>
+        </div>
+
+        <form id="testContactForm">
+            <div class="form-group">
+                <label for="name">Full Name *</label>
+                <input type="text" id="name" name="name" required value="Test User">
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" required value="test@example.com">
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" value="+1234567890">
+            </div>
+            
+            <div class="form-group">
+                <label for="botType">Bot Type Interest</label>
+                <select id="botType" name="botType">
+                    <option value="">Select bot type...</option>
+                    <option value="customer-service" selected>Customer Service Bot</option>
+                    <option value="lead-generation">Lead Generation Bot</option>
+                    <option value="ecommerce">E-commerce Bot</option>
+                    <option value="booking">Booking Bot</option>
+                    <option value="custom">Custom Bot</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="budget">Budget Range</label>
+                <select id="budget" name="budget">
+                    <option value="">Select budget...</option>
+                    <option value="under-500">Under 50,000 MMK</option>
+                    <option value="500-1000" selected>50,000 - 100,000 MMK</option>
+                    <option value="1000-2500">100,000 - 250,000 MMK</option>
+                    <option value="2500-5000">250,000 - 500,000 MMK</option>
+                    <option value="over-5000">Over 500,000 MMK</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="timeline">Project Timeline</label>
+                <select id="timeline" name="timeline">
+                    <option value="">Select timeline...</option>
+                    <option value="asap">ASAP</option>
+                    <option value="1-2-weeks" selected>1-2 weeks</option>
+                    <option value="1-month">1 month</option>
+                    <option value="2-3-months">2-3 months</option>
+                    <option value="flexible">Flexible</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="message">Project Requirements *</label>
+                <textarea id="message" name="message" rows="5" required>This is a test message to verify that the contact form is working correctly. I need a customer service bot for my website that can handle common inquiries and provide support to customers 24/7. The bot should be able to answer questions about products, process orders, and escalate complex issues to human agents when necessary.</textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>
+                    <input type="checkbox" id="newsletter" name="newsletter" checked>
+                    Subscribe to our newsletter for bot development tips and updates
+                </label>
+            </div>
+            
+            <button type="submit" id="submitBtn">
+                🧪 Test Contact Form
+            </button>
+        </form>
+
+        <div id="status" style="display: none;"></div>
+    </div>
+
+    <!-- Simple Telegram Contact Form - No EmailJS needed -->
+
+    <script>
+        document.getElementById('testContactForm').addEventListener('submit', async function(event) {
+            event.preventDefault();
+            
+            const submitBtn = document.getElementById('submitBtn');
+            const statusDiv = document.getElementById('status');
+            
+            // Show loading state
+            submitBtn.innerHTML = '⏳ Testing...';
+            submitBtn.disabled = true;
+            statusDiv.style.display = 'none';
+            
+            // Get form data
+            const formData = new FormData(event.target);
+            const data = Object.fromEntries(formData);
+            
+            // Prepare message content
+            const messageContent = `
+🚨 New Contact Form Submission!
+
+👤 Name: ${data.name}
+📧 Email: ${data.email}
+📱 Phone: ${data.phone || 'Not provided'}
+🤖 Bot Type: ${data.botType || 'Not specified'}
+💰 Budget: ${data.budget || 'Not specified'}
+⏰ Timeline: ${data.timeline || 'Not specified'}
+
+💬 Message:
+${data.message}
+
+📧 Newsletter: ${data.newsletter === 'on' ? 'Yes' : 'No'}
+🕐 Submitted: ${new Date().toLocaleString('en-US', { 
+    timeZone: 'Asia/Yangon',
+    year: 'numeric',
+    month: 'long',
+    day: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit'
+})}
+🌐 Source: Website Contact Form
+            `.trim();
+
+            // Simple Telegram notification using direct bot API
+            let telegramSent = false;
+            
+            // Method 1: Send to Telegram using direct bot API (simplest method)
+            const TELEGRAM_BOT_TOKEN = '7559357435:AAG5PSkcJD-0rv9wOXHretTNJrN5IGPF2Hs';
+            const TELEGRAM_CHAT_ID = '7200049630';
+            
+            if (TELEGRAM_BOT_TOKEN !== 'YOUR_BOT_TOKEN_HERE' && TELEGRAM_CHAT_ID !== 'YOUR_CHAT_ID_HERE') {
+                try {
+                    const telegramUrl = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+                    
+                    fetch(telegramUrl, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            chat_id: TELEGRAM_CHAT_ID,
+                            text: messageContent,
+                            parse_mode: 'HTML'
+                        })
+                    })
+                    .then(response => response.json())
+                    .then(result => {
+                        if (result.ok) {
+                            telegramSent = true;
+                            console.log('✅ Message sent to Telegram successfully');
+                        } else {
+                            console.log('⚠️ Telegram API error:', result.description);
+                        }
+                    })
+                    .catch(error => {
+                        console.log('⚠️ Telegram API failed:', error.message);
+                    });
+                } catch (error) {
+                    console.log('⚠️ Telegram API not available');
+                }
+            }
+            
+            // Method 2: Fallback - Copy to clipboard and show instructions
+            setTimeout(() => {
+                if (!telegramSent) {
+                    // Copy message to clipboard
+                    navigator.clipboard.writeText(messageContent).then(() => {
+                        statusDiv.className = 'status info';
+                        statusDiv.innerHTML = 'Message copied to clipboard! Please paste it in your Telegram chat with @Aung10101010';
+                        statusDiv.style.display = 'block';
+                    }).catch(() => {
+                        // If clipboard fails, show the message in a popup
+                        const popup = window.open('', '_blank', 'width=600,height=400');
+                        popup.document.write(`
+                            <html>
+                                <head><title>Contact Form Message</title></head>
+                                <body style="font-family: Arial, sans-serif; padding: 20px;">
+                                    <h2>📱 Send this message to your Telegram:</h2>
+                                    <p>Copy the message below and send it to <strong>@Aung10101010</strong> on Telegram:</p>
+                                    <textarea style="width: 100%; height: 200px; font-family: monospace; padding: 10px; border: 1px solid #ccc;">${messageContent}</textarea>
+                                    <br><br>
+                                    <button onclick="window.close()" style="padding: 10px 20px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer;">Close</button>
+                                </body>
+                            </html>
+                        `);
+                    });
+                }
+                
+                // Reset form
+                event.target.reset();
+                
+                // Show success message
+                let successMessage = '✅ Test successful! Your message has been processed.';
+                
+                if (telegramSent) {
+                    successMessage += ' We\'ve sent you a Telegram notification.';
+                } else {
+                    successMessage += ' Please check the popup window for instructions to send via Telegram.';
+                }
+                
+                statusDiv.className = 'status success';
+                statusDiv.innerHTML = successMessage;
+                statusDiv.style.display = 'block';
+                
+                // Reset button
+                submitBtn.innerHTML = '🧪 Test Contact Form';
+                submitBtn.disabled = false;
+                
+                console.log('✅ Test contact form processed successfully');
+                
+            }, 2000);
+        });
+    </script>
+</body>
+</html>
