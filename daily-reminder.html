@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daily Reminder App</title>
+  <link rel="stylesheet" href="daily-reminder.css" />
+</head>
+<body>
+  <main class="app">
+    <h1>📅 Daily Reminder</h1>
+    <p class="subtitle">Set one reminder that repeats every day in your browser.</p>
+
+    <form id="reminderForm" class="card">
+      <label for="message">Reminder message</label>
+      <input id="message" type="text" placeholder="Drink water, call mom, do workout..." required />
+
+      <label for="time">Reminder time</label>
+      <input id="time" type="time" required />
+
+      <div class="buttons">
+        <button type="submit">Save Reminder</button>
+        <button type="button" id="testBtn" class="ghost">Test now</button>
+      </div>
+    </form>
+
+    <section class="card status">
+      <h2>Current reminder</h2>
+      <p id="currentReminder">No reminder set yet.</p>
+      <button id="clearBtn" class="danger" type="button">Clear Reminder</button>
+    </section>
+
+    <a href="index.html" class="back-link">← Back to main site</a>
+  </main>
+
+  <script src="daily-reminder.js"></script>
+</body>
+</html>
